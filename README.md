@@ -2,7 +2,7 @@
 
 [![release](https://img.shields.io/github/v/release/lintuxt/solcito?label=release&color=blue)](https://github.com/lintuxt/solcito/releases)
 [![CI](https://github.com/lintuxt/solcito/actions/workflows/ci.yml/badge.svg)](https://github.com/lintuxt/solcito/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-GPL--2.0-blue)](https://github.com/lintuxt/solcito/blob/main/LICENSE)
+[![license](https://img.shields.io/badge/license-GPL--2.0-blue)](https://github.com/lintuxt/solcito/blob/trunk/LICENSE)
 
 ## Install
 
@@ -50,7 +50,7 @@ The HID++ protocol encoding in `Sources/HIDPP/` is transliterated from [Solaar](
 
 ## License
 
-GPL-2.0 — see [LICENSE](https://github.com/lintuxt/solcito/blob/main/LICENSE).
+GPL-2.0 — see [LICENSE](https://github.com/lintuxt/solcito/blob/trunk/LICENSE).
 
 ## Sponsor
 
