@@ -74,6 +74,10 @@ struct SolcitoCLI: AsyncParsableCommand {
 // MARK: - default: status
 
 private func showStatus() async {
+    if let demo = ProcessInfo.processInfo.environment["LINTUXT_DEBUG"], !demo.isEmpty {
+        printDemoStatus()
+        return
+    }
     printBanner()
 
     let manager = HIDManager()
@@ -98,6 +102,26 @@ private func showStatus() async {
     }
 
     printCommandsFooter(multipleReceivers: prefixed)
+    printSponsorFooter()
+}
+
+/// Hidden demo scene for regenerating the lintuxt.ai terminal mock. Gated by
+/// the LINTUXT_DEBUG env var (see showStatus); reproduces a curated two-receiver
+/// scene using the real Banner/Tone/Icons primitives so the captured ANSI is
+/// authentic, without touching HID. Deliberately undocumented — no public flag.
+private func printDemoStatus() {
+    printBanner()
+    // Receiver 1 — no paired devices.
+    print("  \(Icons.receiver)  \(Tone.receiver("Unifying Receiver")) \(Tone.muted("[1]"))")
+    print("      \(Tone.subtle("No paired devices"))")
+    // Receiver 2 — an MX Ergo at slot 2, 90%, asleep.
+    print()
+    print("  \(Icons.receiver)  \(Tone.receiver("Unifying Receiver")) \(Tone.muted("[2]"))")
+    let slotTag = Tone.muted("· slot 2")
+    let battTag = " \(Tone.muted("·")) \(Tone.ok("90%"))"
+    let suffix = "  \(Tone.warn("(asleep)"))"
+    print("      \(icon(for: nil)) \(Tone.device("MX Ergo Multi-Device Trackball"))  \(slotTag)\(battTag)\(suffix)")
+    printCommandsFooter(multipleReceivers: true)
     printSponsorFooter()
 }
 
