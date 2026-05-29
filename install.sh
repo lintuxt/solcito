@@ -3,10 +3,10 @@
 # Releases, verifies its SHA-256 checksum, and drops it on your PATH.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/lintuxt/solcito/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/lintuxt/solcito/trunk/install.sh | sh
 #
 # Or manually:
-#   curl -fsSL https://raw.githubusercontent.com/lintuxt/solcito/main/install.sh -o install-solcito.sh
+#   curl -fsSL https://raw.githubusercontent.com/lintuxt/solcito/trunk/install.sh -o install-solcito.sh
 #   sh install-solcito.sh
 #
 # No dependencies beyond standard macOS tooling (curl, tar, shasum, install).

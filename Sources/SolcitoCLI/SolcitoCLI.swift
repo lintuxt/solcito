@@ -52,7 +52,7 @@ struct SolcitoCLI: AsyncParsableCommand {
             try await Upgrade.run(
                 repo: "lintuxt/solcito",
                 currentVersion: BuildInfo.version,
-                installerURL: "https://raw.githubusercontent.com/lintuxt/solcito/main/install.sh")
+                installerURL: "https://raw.githubusercontent.com/lintuxt/solcito/trunk/install.sh")
         }
     }
 
